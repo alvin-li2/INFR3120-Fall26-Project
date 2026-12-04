@@ -3,6 +3,12 @@ let express = require('express');
 let path = require('path');
 let cookieParser = require('cookie-parser');
 let logger = require('morgan');
+let session = require('express-session');
+let passport = require('passport');
+let passportLocal = require('passport-local');
+let cors = require('cors');
+let localStrategy = passportLocal.Strategy;
+let flash = require('connect-flash');
 
 let indexRouter = require('../routes/index');
 let usersRouter = require('../routes/users');
@@ -19,7 +25,29 @@ mongoose.connect(DB.URI);
 let mongoDB = mongoose.connection;
 mongoDB.on('error',console.error.bind(console,'Connection Error'))
 mongoDB.once('open',()=> {
-  console.log('Connected to your local MongoDB')
+  console.log('Connected to MongoDB')
+});
+// session 
+app.use(session({
+  secret:"Somesecret",
+  saveUninitialized:false,
+  resave:false
+}))
+let userModel = require('../models/user');
+let User = userModel.User;
+// initalize flash
+app.use(flash());
+// (de)serialize user info
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
+passport.use(User.createStrategy());
+// initialize passport
+app.use(passport.initialize());
+app.use(passport.session());
+// These 4 lines below are from ChatGPT
+app.use((req, res, next) => {
+    res.locals.displayName = req.user ? req.user.displayName : '';
+    next();
 });
 
 // view engine setup

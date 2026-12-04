@@ -1,9 +1,17 @@
 let express = require('express');
 let router = express.Router();
 let mongoose = require('mongoose');
+const passport = require('passport');
+let DB = require('../config/db');
 
 // Connect Router to Model
 let Product = require('../models/product');
+function requireAuth(req, res, next) {
+    if (!req.isAuthenticated()) {
+        return req.redirect('/login');
+    }
+    next();
+}
 
 /* READ Operation */
 router.get('/',async(req,res,next) => {
@@ -11,7 +19,8 @@ router.get('/',async(req,res,next) => {
         const Productlist = await Product.find();
         res.render('Products/list', {
             title:'Products',
-            Productlist:Productlist
+            Productlist:Productlist,
+            displayName: req.user ? req.user.displayName : ''
         })
     } catch(err) {
         console.log(err);
@@ -25,7 +34,8 @@ router.get('/',async(req,res,next) => {
 router.get('/add', async(req,res,next)=>{
     try {
         res.render('Products/add',{
-            title:'Add Product'
+            title:'Add Product',
+            displayName: req.user ? req.user.displayName : ''
         });
 
     } catch(err) {
@@ -61,6 +71,7 @@ router.get('/edit/:id', async(req,res,next)=>{
         const productToEdit = await Product.findById(id);
         res.render('Products/edit',{
             title:'Edit Product',
+            displayName: req.user ? req.user.displayName : '',
             Product: productToEdit
         });
     } catch(err) {

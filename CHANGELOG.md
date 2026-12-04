@@ -1,4 +1,16 @@
 # INFR3120_Fall2026_Project Log
+## v0.4.0 by Alvin Li
+### Added
+- Functional login and register pages, where a user can create an account and it will be saved to the database
+- Changed it so that you may only browse products (and add to cart) while not logged in. You must be logged in to edit, delete and add products
+
+### Improvements
+- Changed navbar to show login if not logged in, and logout with welcome, username if already logged in. Will not show both at once
+- Updated README.md file pertaining external code usage
+
+### Notes
+- Changed db.js back to local database, for testing purposes, will change to cloud hosted one after changes are fully complete.
+
 ## v0.3.1 by Alvin Li
 ### Improvements
 - Removed unneccessary ejs file in views 
