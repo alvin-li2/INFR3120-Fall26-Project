@@ -62,7 +62,7 @@ router.post('/register', async (req, res, next) => {
     });
     await User.register(newUser, req.body.password);
     req.flash('registerMessage', 'Registration successful')
-    return res.redirect('/product')
+    return res.redirect('/login')
   }
   catch (err) {
     console.log('Error inserting the new user:', err);
