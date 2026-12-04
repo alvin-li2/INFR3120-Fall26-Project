@@ -1,4 +1,9 @@
 # INFR3120_Fall2026_Project Log
+## v0.4.1 by Alvin Li
+### Improvements
+- Changed it so that once /register is completed, it redirects to login page, instead of product page
+- Made db.js compatible with MongoDB when authenticating user
+
 ## v0.4.0 by Alvin Li
 ### Added
 - Functional login and register pages, where a user can create an account and it will be saved to the database
