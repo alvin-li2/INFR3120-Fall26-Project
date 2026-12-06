@@ -1,4 +1,9 @@
 # INFR3120_Fall2026_Project Log
+## v0.5.0 by Marcus Pasco
+### Added
+- Added the angular framework and installed the same modules from server side
+- Angular components are up to date with lesson (the products and users are not implemented yet)
+
 ## v0.4.2 by Marcus Pasco
 ### Improvements
 - Relocated files into the server folder
