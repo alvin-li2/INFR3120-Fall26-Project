@@ -1,3 +1,5 @@
+require('dotenv').config()
+
 let createError = require('http-errors');
 let express = require('express');
 let path = require('path');
@@ -21,7 +23,7 @@ let app = express();
 
 const mongoose = require('mongoose');
 let DB = require('./db');
-mongoose.connect(DB.URI);
+mongoose.connect(process.env.database_key);
 let mongoDB = mongoose.connection;
 mongoDB.on('error',console.error.bind(console,'Connection Error'))
 mongoDB.once('open',()=> {
@@ -34,6 +36,7 @@ app.use(session({
   resave:false
 }))
 let userModel = require('../models/user');
+const db = require('./db');
 let User = userModel.User;
 // initalize flash
 app.use(flash());
@@ -58,8 +61,9 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
-app.use(express.static(path.join(__dirname, '../public')));
-app.use(express.static(path.join(__dirname, '../node_modules')));
+app.use(express.static(path.join(__dirname, '../../public')));
+app.use(express.static(path.join(__dirname, '../../node_modules')));
+
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);

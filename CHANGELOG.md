@@ -1,4 +1,9 @@
 # INFR3120_Fall2026_Project Log
+## v0.4.2 by Marcus Pasco
+### Improvements
+- Relocated files into the server folder
+- Added .gitignore and dotenv for hiding the server connection
+
 ## v0.4.1 by Alvin Li
 ### Improvements
 - Changed it so that once /register is completed, it redirects to login page, instead of product page
