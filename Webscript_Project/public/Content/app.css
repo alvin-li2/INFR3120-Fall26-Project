@@ -2,3 +2,9 @@ img {
     height: 40px;
     width: 40px;
 }
+
+
+body {
+    font: 14px "Quicksand", Helvetica,sans-serif,Arial;
+    background:linear-gradient(to left,#ADEEC5 , #CFADED);
+}
