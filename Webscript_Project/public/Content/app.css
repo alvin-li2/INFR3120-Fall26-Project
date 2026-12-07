@@ -19,3 +19,12 @@ article{
     padding: 30px;
 }
 
+
+.container-fluid{
+    font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+footer{
+    font: 15px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
