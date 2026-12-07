@@ -1,4 +1,8 @@
 # INFR3120_Fall2026_Project Log
+## changes to app.css by Aksayan Nirmalan
+### Added
+- background linear gradient
+- font
 ## v0.5.0 by Marcus Pasco
 ### Added
 - Added the angular framework and installed the same modules from server side
