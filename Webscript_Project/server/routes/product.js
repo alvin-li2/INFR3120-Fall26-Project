@@ -30,6 +30,12 @@ router.get('/',async(req,res,next) => {
     }
 })
 
+router.get('/', async (req, res) => {
+    const products = await Product.find();
+
+    res.json(products);
+});
+
 /* CREATE Operation */
 router.get('/add', async(req,res,next)=>{
     try {

@@ -1,4 +1,11 @@
 # INFR3120_Fall2026_Project Log
+## v0.5.1
+### Added
+- Tried (really did) to connect angular and express but failed. 
+
+### Improvement
+- Fixed navbar not being highlighted when on login page
+
 ## changes to app.css by Aksayan Nirmalan
 ### Added
 - background linear gradient

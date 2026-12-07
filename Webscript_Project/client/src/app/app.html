@@ -1,4 +1,12 @@
 <app-header></app-header>
-<app-main-nav></app-main-nav>
-<app-footer></app-footer>
+@if (router.url === '/') {
+    <app-home-navbar></app-home-navbar>
+} @else if (router.url === '/home') {
+    <app-home-navbar></app-home-navbar>
+} @else if (router.url === '/product') {
+    <app-product-navbar></app-product-navbar>
+} @else if (router.url === '/login') {
+    <app-login-navbar></app-login-navbar>
+}
 <router-outlet />
+<app-footer></app-footer>

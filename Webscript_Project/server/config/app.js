@@ -70,6 +70,15 @@ app.use('/users', usersRouter);
 app.use('/product',productsRouter)
 app.use('/checkout', checkoutRouter)
 
+// Angular API routes
+app.use('/api/product', productsRouter)
+
+// Connect Angular with Express
+const connectAngular = require('cors');
+app.use(connectAngular({
+  origin: 'http://localhost:4200'
+}));
+
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));
