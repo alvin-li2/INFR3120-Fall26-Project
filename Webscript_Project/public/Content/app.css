@@ -8,3 +8,8 @@ body {
     
     background:linear-gradient(to left,#3C5B63,#00CAFC);
 }
+
+article{
+    font: 20px "Lucida Grande", Helvetica, Arial, sans-serif;
+    padding: 30px;
+} 
